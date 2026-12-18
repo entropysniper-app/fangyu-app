@@ -1,0 +1,234 @@
+/* 像素导航 (Pixel Nav) — the product page, privacy and support. Built on the Fangyu site's pixel
+   tokens (../../assets/fangyu.css); this file only adds what the navigation app's pages need:
+   two languages side by side, portrait phone screenshots, the feature rows. */
+
+/* ── Two languages: each text in both, the one not chosen hidden ───────────── */
+html[data-lang="zh"] .en,
+html[data-lang="en"] .zh {
+  display: none !important;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: var(--edge-w) solid var(--edge);
+  background: var(--well);
+  box-shadow: var(--shadow-sm);
+}
+.lang-toggle button {
+  font: 600 13px/1 var(--font-body);
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+html[data-lang="zh"] .lang-toggle [data-set="zh"],
+html[data-lang="en"] .lang-toggle [data-set="en"] {
+  color: var(--gold-ink);
+  background: var(--gold);
+}
+
+/* ── A phone screenshot: hard pixel frame, no rounding ─────────────────────── */
+.phone {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid var(--edge);
+  box-shadow: 0 0 0 3px var(--stone-lo), var(--shadow);
+  background: var(--well);
+  image-rendering: auto;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────────── */
+.pn-hero {
+  padding: 56px 0 48px;
+  background:
+    linear-gradient(180deg, rgba(21, 24, 29, 0.35), var(--bg) 92%),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 255, 255, 0.025) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(255, 255, 255, 0.025) 23px 24px),
+    var(--screen-bg);
+  border-bottom: var(--edge-w) solid var(--edge);
+}
+.pn-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 48px;
+  align-items: center;
+}
+.pn-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
+  margin: 14px 0 6px;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.pn-hero .pn-sub {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold-hi);
+  margin: 0 0 18px;
+}
+.pn-hero .pn-lede {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 36em;
+  margin: 0 0 26px;
+}
+.pn-hero-icon {
+  width: 84px;
+  height: 84px;
+  border: var(--edge-w) solid var(--edge);
+  box-shadow: var(--shadow-sm);
+  image-rendering: pixelated;
+}
+.pn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.pn-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: var(--edge-w) solid var(--edge);
+  background: var(--panel-2);
+  color: var(--ink-2);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.pn-store small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.pn-hero-shot {
+  max-width: 300px;
+  margin-left: auto;
+}
+
+/* ── Feature rows: a screenshot beside its words, alternating ──────────────── */
+.pn-features {
+  display: grid;
+  gap: 28px;
+}
+.pn-feature {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 24px;
+}
+.pn-feature:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) 240px;
+}
+.pn-feature:nth-child(even) .pn-feature-shot {
+  order: 2;
+}
+.pn-feature h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 10px 0 10px;
+  color: var(--ink);
+}
+.pn-feature p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+.pn-feature ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pn-feature li {
+  position: relative;
+  padding-left: 20px;
+  margin: 6px 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.pn-feature li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  background: var(--grass-hi);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+
+/* ── The short privacy promise on the home page ────────────────────────────── */
+.pn-promise {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.pn-promise .px-panel-flat {
+  padding: 18px;
+}
+.pn-promise strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--grass-hi);
+  margin-bottom: 6px;
+}
+.pn-promise span {
+  color: var(--ink-2);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.pn-safety {
+  border-left: 6px solid var(--gold);
+  background: var(--gold-wash);
+  padding: 16px 20px;
+  color: var(--gold-hi);
+  line-height: 1.7;
+}
+
+.pn-credits {
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.8;
+}
+.pn-credits a {
+  color: var(--ink-2);
+}
+
+/* ── Narrow screens ─────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .pn-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .pn-hero-shot {
+    margin: 8px auto 0;
+    max-width: 260px;
+  }
+  .pn-feature,
+  .pn-feature:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  .pn-feature:nth-child(even) .pn-feature-shot {
+    order: 0;
+  }
+  .pn-feature-shot {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .pn-promise {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .pn-promise {
+    grid-template-columns: 1fr;
+  }
+}
