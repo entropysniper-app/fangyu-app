@@ -232,3 +232,45 @@ html[data-lang="en"] .lang-toggle [data-set="en"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* The summary table on a phone: each row a card, its name and state side by side (one under the
+   other where they do not fit) and the explanation under them across the whole width: as a
+   table it stood off the screen. */
+@media (max-width: 640px) {
+  .data-table-wrap {
+    overflow-x: visible;
+  }
+  .data-table {
+    display: block;
+    min-width: 0;
+  }
+  .data-table thead {
+    display: none;
+  }
+  .data-table tbody {
+    display: block;
+  }
+  .data-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 12px 14px;
+    border: 2px solid var(--edge);
+    background: var(--well);
+  }
+  .data-table tbody tr + tr {
+    margin-top: -2px;
+  }
+  .data-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .data-table tbody td:nth-child(3) {
+    flex: 0 0 100%;
+    line-height: 1.6;
+  }
+}
