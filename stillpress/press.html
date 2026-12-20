@@ -39,6 +39,11 @@
   }
   .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+  .press-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .press-shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .press-shot img { display: block; width: 100%; height: auto; }
+  .press-shot div { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-size: 13px; }
+  @media (max-width: 720px) { .press-shots { grid-template-columns: 1fr; } }
   .swatch { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); font-size: 13px; }
   .swatch-color { height: 56px; }
   .swatch-meta { padding: 10px 12px; }
@@ -73,6 +78,7 @@
       <tr><th>Technology</th><td>100% Native SwiftUI, custom Metal 3D page-curl shaders, Core Text multi-column layout, Apple on-device Translation, CloudKit private sync, WidgetKit, Share Extension, tvOS Top Shelf</td></tr>
       <tr><th>Pricing</th><td><strong>Free</strong> (up to 12 feeds, 2 papers, 3 bilingual stories/day, 10 web clips, widgets, quote cards, free OPML).<br><strong>Stillpress Pro</strong>: $1.99/mo · $14.99/yr (with 14-day free trial) · $29.99 one-time Lifetime Universal (covers all 4 platforms + Apple Family Sharing).</td></tr>
       <tr><th>Privacy</th><td>Data Not Collected. Zero accounts, zero analytics, zero ads, zero developer servers.</td></tr>
+      <tr><th>App Store URL</th><td><a href="https://apps.apple.com/us/app/id6849874334">https://apps.apple.com/us/app/id6849874334</a> (App ID: <code>6849874334</code>)</td></tr>
       <tr><th>Press &amp; Promo Codes</th><td><a href="mailto:entropysniper@gmail.com?subject=Stillpress%20Review%20Code%20Request">entropysniper@gmail.com</a> (reply within 24–48h)</td></tr>
     </table>
   </div>
@@ -117,6 +123,13 @@
       <div class="swatch"><div class="swatch-color" style="background:#f8f5ef"></div><div class="swatch-meta"><strong>Magazine Paper</strong><br><span style="color:var(--muted)">#F8F5EF</span></div></div>
       <div class="swatch"><div class="swatch-color" style="background:#191817"></div><div class="swatch-meta"><strong>Editorial Ink</strong><br><span style="color:var(--muted)">#191817</span></div></div>
       <div class="swatch"><div class="swatch-color" style="background:#f9e6d8"></div><div class="swatch-meta"><strong>Salmon Stock</strong><br><span style="color:var(--muted)">#F9E6D8</span></div></div>
+    </div>
+    <h3 style="margin-top:24px">Press Screenshots (1600px)</h3>
+    <div class="press-shots">
+      <div class="press-shot"><img src="shots/spreads.jpg" alt="Photo spreads"><div><span>Photo Spreads</span><a href="shots/spreads.jpg" download="Stillpress-Spreads.jpg">Download JPG</a></div></div>
+      <div class="press-shot"><img src="shots/page-turn.jpg" alt="Page turns"><div><span>Tactile Page Turns</span><a href="shots/page-turn.jpg" download="Stillpress-PageTurn.jpg">Download JPG</a></div></div>
+      <div class="press-shot"><img src="shots/watch.jpg" alt="Watch YouTube"><div><span>Watch (No Rabbit Hole)</span><a href="shots/watch.jpg" download="Stillpress-Watch.jpg">Download JPG</a></div></div>
+      <div class="press-shot"><img src="shots/oled.jpg" alt="OLED Darkroom"><div><span>True-Black OLED</span><a href="shots/oled.jpg" download="Stillpress-OLED.jpg">Download JPG</a></div></div>
     </div>
   </div>
 </main>
