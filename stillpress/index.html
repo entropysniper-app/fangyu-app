@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillpress — Read the web like a morning magazine</title>
+<meta name="description" content="Stillpress turns the blogs, news sites, newsletters and YouTube channels you love into one calm, finite daily magazine on Mac, iPad, iPhone and Apple TV. No algorithm, no ads, no account.">
+<meta property="og:title" content="Stillpress — Read the web like a morning magazine">
+<meta property="og:description" content="One calm daily magazine from your favorite sites, blogs & YouTube channels—with photo spreads, real page turns, and a last page. Mac, iPad, iPhone & Apple TV.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f8f5ef;
+    --surface: #ffffff;
+    --surface-2: #f1ece3;
+    --ink: #191817;
+    --body: #33302c;
+    --muted: #6c665e;
+    --accent: #cc2420;
+    --accent-soft: rgba(204, 36, 32, 0.09);
+    --line: rgba(25, 24, 23, 0.11);
+    --serif: "Iowan Old Style", "New York", "Songti SC", "Hiragino Mincho ProN", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Helvetica Neue", sans-serif;
+    --shadow: 0 22px 60px rgba(25, 24, 23, 0.11);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121110;
+      --surface: #1b1a18;
+      --surface-2: #22201d;
+      --ink: #f2eee8;
+      --body: #d4cec5;
+      --muted: #989085;
+      --accent: #ef544c;
+      --accent-soft: rgba(239, 84, 76, 0.14);
+      --line: rgba(242, 238, 232, 0.11);
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.7 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top Editorial Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 8px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 11px;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand img {
+    width: 34px; height: 34px; border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+  }
+  .brand-name {
+    font: 700 22px/1 var(--serif); letter-spacing: -0.015em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .lang-switch {
+    display: inline-flex; gap: 2px; padding: 3px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .lang-switch button {
+    border: 0; background: transparent; color: var(--muted);
+    font: 600 12px/1 var(--sans); padding: 6px 10px; border-radius: 999px;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .lang-switch button.active {
+    background: var(--accent); color: #fff;
+  }
+
+  /* Hero */
+  .hero { padding: 64px 0 56px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 700 11.5px/1 var(--sans); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .kicker::before, .kicker::after {
+    content: ""; width: 22px; height: 1.5px; background: var(--accent);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 44px; align-items: center;
+  }
+  h1 {
+    font: 700 clamp(38px, 5vw, 58px)/1.1 var(--serif);
+    letter-spacing: -0.025em; margin: 0 0 18px;
+  }
+  .lead {
+    font-size: 18px; line-height: 1.65; color: var(--muted);
+    margin: 0 0 26px; max-width: 52ch;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font: 600 15px/1 var(--sans); padding: 14px 24px; border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(204, 36, 32, 0.28);
+    transition: transform .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line);
+    font: 600 14.5px/1 var(--sans); padding: 13px 20px; border-radius: 999px;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .platforms {
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    font-size: 13px; color: var(--muted);
+  }
+  .platforms span::before { content: "• "; color: var(--accent); }
+  .platforms span:first-child::before { content: ""; }
+
+  /* Interactive Tactile Magazine Preview */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .stage-chrome {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 16px; border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    font-size: 12px; color: var(--muted);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .paper-canvas {
+    --p-bg: #faf7f0; --p-ink: #191817; --p-muted: #686259; --p-rule: rgba(25,24,23,0.12); --p-accent: #cc2420;
+    --p-photo-filter: none;
+    background: var(--p-bg); color: var(--p-ink);
+    padding: 24px; min-height: 368px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: background .25s ease, color .25s ease;
+    position: relative;
+  }
+  .paper-canvas[data-stock="newsprint"] { --p-bg: #eceae4; --p-ink: #1f2021; --p-muted: #5d6063; --p-accent: #8e2420; --p-photo-filter: saturate(0.75) contrast(0.95); }
+  .paper-canvas[data-stock="salmon"] { --p-bg: #f9e6d8; --p-ink: #271a18; --p-muted: #765650; --p-accent: #911e33; }
+  .paper-canvas[data-stock="eink"] { --p-bg: #e7e5df; --p-ink: #111111; --p-muted: #4b4b4b; --p-accent: #111111; --p-photo-filter: grayscale(1) contrast(1.18); }
+  .paper-canvas[data-stock="xuan"] { --p-bg: #f4ebd8; --p-ink: #2a2319; --p-muted: #726451; --p-accent: #a63426; }
+  .paper-canvas[data-stock="forest"] { --p-bg: #e4ede6; --p-ink: #17271f; --p-muted: #4f675a; --p-accent: #1f6b52; }
+  .paper-canvas[data-stock="blueprint"] { --p-bg: #e8f1f5; --p-ink: #102433; --p-muted: #4b687d; --p-accent: #1c5c8a; }
+  .paper-canvas[data-stock="oled"] { --p-bg: #000000; --p-ink: #ece8e0; --p-muted: #8f8a82; --p-rule: rgba(255,255,255,0.14); --p-accent: #ef544c; }
+
+  .spread-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; margin-bottom: 16px;
+    border-bottom: 2px solid var(--p-ink);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .spread-head strong { font-family: var(--serif); font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .spread-body {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px;
+    animation: pageTurn .28s ease;
+  }
+  @keyframes pageTurn {
+    from { opacity: 0.25; transform: perspective(900px) rotateY(-8deg) translateX(8px); }
+    to { opacity: 1; transform: perspective(900px) rotateY(0) translateX(0); }
+  }
+  .mock-photo {
+    border-radius: 6px; min-height: 170px; position: relative; overflow: hidden;
+    filter: var(--p-photo-filter);
+    display: flex; align-items: flex-end; padding: 14px; color: #fff;
+  }
+  .mock-photo.timber { background: linear-gradient(150deg, #4b3a2b, #8b6a48 45%, #233025); }
+  .mock-photo.glacier { background: linear-gradient(145deg, #1b3140, #4f798e 48%, #101920); }
+  .mock-photo.bookshop { background: linear-gradient(155deg, #3c2214, #a96734 42%, #171210); }
+  .mock-photo .play-badge {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(0,0,0,0.58); border: 1.5px solid rgba(255,255,255,0.85);
+    display: grid; place-items: center; font-size: 14px; padding-left: 3px;
+  }
+  .mock-headline {
+    font: 700 20px/1.22 var(--serif); margin: 0 0 8px;
+  }
+  .mock-sub { font-size: 12.5px; line-height: 1.55; color: var(--p-muted); margin: 0; }
+  .mock-source {
+    font-size: 11px; font-weight: 700; color: var(--p-accent);
+    margin-bottom: 5px; display: block;
+  }
+  .mock-stack { display: grid; gap: 14px; border-left: 1px solid var(--p-rule); padding-left: 16px; }
+  .mock-mini h4 { font: 700 14.5px/1.28 var(--serif); margin: 0 0 4px; }
+  .mock-mini p { font-size: 12px; line-height: 1.5; color: var(--p-muted); margin: 0; }
+  .mock-mini + .mock-mini { border-top: 1px solid var(--p-rule); padding-top: 12px; }
+  .colophon-box {
+    text-align: center; padding: 26px 18px;
+    border: 1px solid var(--p-rule); border-radius: 6px;
+  }
+  .seal {
+    display: inline-block; background: var(--p-accent); color: #fff;
+    font: 700 12px/1 var(--serif); padding: 6px 10px; border-radius: 4px;
+    letter-spacing: 0.14em; margin-bottom: 14px;
+  }
+  .stage-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 16px;
+    border-top: 1px solid var(--line); background: var(--surface-2);
+  }
+  .page-pills, .stock-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font: 600 11.5px/1 var(--sans); padding: 6px 10px; border-radius: 999px;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Sections */
+  section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+  .section-head { max-width: 680px; margin-bottom: 36px; }
+  .section-head h2 {
+    font: 700 clamp(28px, 3.6vw, 40px)/1.18 var(--serif);
+    letter-spacing: -0.02em; margin: 0 0 12px;
+  }
+  .section-head p { color: var(--muted); margin: 0; font-size: 16.5px; }
+
+  .pillars {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 24px 26px;
+  }
+  .card-tag {
+    font: 700 11px/1 var(--sans); letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .card h3 { font: 700 22px/1.25 var(--serif); margin: 0 0 10px; }
+  .card p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .price-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 24px; display: flex; flex-direction: column;
+  }
+  .price-card.featured { border-color: var(--accent); box-shadow: 0 12px 32px var(--accent-soft); }
+  .price-num { font: 700 34px/1.1 var(--serif); margin: 10px 0 8px; }
+  .price-card ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+  .price-card li { margin-bottom: 6px; }
+
+  /* Manifesto */
+  .manifesto {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    margin-top: 28px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px;
+  }
+  .stat strong { display: block; font: 700 24px/1.2 var(--serif); margin-bottom: 4px; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  /* Support */
+  .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .faq-grid h3 { font: 700 17px/1.3 var(--serif); margin: 0 0 6px; }
+  .faq-grid p { font-size: 14.5px; color: var(--muted); margin: 0; }
+  .contact-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 22px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 34px 0 56px;
+    color: var(--muted); font-size: 13.5px;
+  }
+  .footer-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--accent); }
+
+  [data-lang-section] { display: none; }
+  [data-lang-section].active { display: block; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .pillars, .pricing-grid, .faq-grid { grid-template-columns: 1fr; }
+    .manifesto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .spread-body { grid-template-columns: 1fr; }
+    .mock-stack { border-left: 0; border-top: 1px solid var(--p-rule); padding-left: 0; padding-top: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <img src="icon.png" alt="Stillpress app icon">
+      <span class="brand-name" id="brandLabel">Stillpress</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#support" data-i18n="navSupport">Support</a>
+      <a href="press.html" data-i18n="navPress">Press Kit</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="active">EN</button>
+        <button type="button" data-set-lang="ja">日本語</button>
+        <button type="button" data-set-lang="zh-Hans">简中</button>
+        <button type="button" data-set-lang="zh-Hant">繁中</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker" data-i18n="heroKicker">Daily Print Edition for the Open Web</div>
+        <h1 data-i18n="heroTitle">Read the web like a morning magazine.</h1>
+        <p class="lead" data-i18n="heroLead">Stillpress turns the blogs, news sites, newsletters and YouTube channels you love into one calm daily magazine—complete with photo spreads, tactile page turns, and a last page that tells you you're done.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#pricing" data-i18n="heroPrimary">Get Stillpress for Apple Devices</a>
+          <a class="btn-secondary" href="press.html" data-i18n="heroPress">Press Kit &amp; Media Assets</a>
+        </div>
+        <div class="platforms">
+          <span data-i18n="plat1">Mac · iPad · iPhone · Apple TV</span>
+          <span data-i18n="plat2">No account</span>
+          <span data-i18n="plat3">No ads or tracking</span>
+          <span data-i18n="plat4">Free OPML</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE EDITION PREVIEW -->
+      <div class="stage" aria-label="Interactive Stillpress magazine spread preview">
+        <div class="stage-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span id="stageStatus">Stillpress · Today's Edition</span>
+          <span>14 Layouts · Metal Curl</span>
+        </div>
+        <div class="paper-canvas" id="paperCanvas" data-stock="magazine">
+          <div class="spread-head">
+            <strong id="spreadMasthead">Stillpress</strong>
+            <span id="spreadPageMeta">PAGE 2 OF 14 · MORNING</span>
+          </div>
+          <div id="spreadMount"></div>
+        </div>
+        <div class="stage-controls">
+          <div class="page-pills" role="tablist" aria-label="Sample pages">
+            <button type="button" class="pill-btn active" data-page="0">1. Photo Spread</button>
+            <button type="button" class="pill-btn" data-page="1">2. Watch (YouTube)</button>
+            <button type="button" class="pill-btn" data-page="2">3. Bilingual Clean</button>
+            <button type="button" class="pill-btn" data-page="3">4. Last Page</button>
+          </div>
+          <div class="stock-pills" aria-label="Paper stock switcher">
+            <button type="button" class="pill-btn active" data-stock-btn="magazine">Magazine</button>
+            <button type="button" class="pill-btn" data-stock-btn="newsprint">Newsprint</button>
+            <button type="button" class="pill-btn" data-stock-btn="salmon">Salmon</button>
+            <button type="button" class="pill-btn" data-stock-btn="eink">E-Ink</button>
+            <button type="button" class="pill-btn" data-stock-btn="xuan">Xuan</button>
+            <button type="button" class="pill-btn" data-stock-btn="oled">OLED</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="featKicker">Designed to Be Finished</div>
+        <h2 data-i18n="featTitle">Everything great about print. None of the algorithmic noise.</h2>
+        <p data-i18n="featLead">Built natively in SwiftUI, Metal and Core Text across Mac, iPad, iPhone and Apple TV.</p>
+      </div>
+
+      <div class="pillars">
+        <article class="card">
+          <div class="card-tag">01 · Finite Daily Edition</div>
+          <h3 data-i18n="p1Title">A magazine with a last page</h3>
+          <p data-i18n="p1Body">Today's Edition composes up to 96 stories a day—never more than four from one site—into 14 photo-first layouts with half-page folds and 3D Metal page curls. Reach the closing colophon, close the cover, and go live your day.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">02 · Watch Without the Rabbit Hole</div>
+          <h3 data-i18n="p2Title">Follow YouTube without the algorithm</h3>
+          <p data-i18n="p2Body">Watch turns your YouTube, Vimeo, TED, PeerTube and Bilibili channels into a quiet visual issue of their own—with zero recommended sidebars, zero Shorts, and zero autoplay traps.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">03 · Read Across 7 Languages</div>
+          <h3 data-i18n="p3Title">On-device bilingual &amp; BYOK AI</h3>
+          <p data-i18n="p3Body">Read foreign publications side-by-side paragraph by paragraph with Apple's on-device Translation—or bring your own API key for DeepSeek, OpenAI, Claude, DeepL or local Ollama. Keys never leave your Apple Keychain.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">04 · Tactile Craft &amp; Four Screens</div>
+          <h3 data-i18n="p4Title">Eight papers, twelve typefaces, Mac to Apple TV</h3>
+          <p data-i18n="p4Body">Switch between coated magazine, cotton newsprint, salmon broadsheet, Xuan paper, monochrome e-ink, green study, cyanotype and true-black OLED. Browse photo spreads on Apple TV and scan a QR code to continue on iPhone.</p>
+        </article>
+      </div>
+
+      <div class="manifesto">
+        <div class="stat"><strong>1,300+</strong><span data-i18n="s1">Verified sources across 21 topics &amp; 7 languages</span></div>
+        <div class="stat"><strong>0</strong><span data-i18n="s2">Accounts, trackers, ads, or unread red badges</span></div>
+        <div class="stat"><strong>4 Screens</strong><span data-i18n="s3">One Universal Purchase for Mac, iPad, iPhone &amp; Apple TV</span></div>
+        <div class="stat"><strong>100% Open</strong><span data-i18n="s4">RSS, Atom, JSON Feed &amp; free OPML import/export forever</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="priceKicker">Simple, Respectful Pricing</div>
+        <h2 data-i18n="priceTitle">Start free. Subscribe yearly with a 14-day trial, or buy once forever.</h2>
+        <p data-i18n="priceLead">Every Pro option is a Universal Purchase covering Mac, iPad, iPhone and Apple TV with Apple Family Sharing included.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="card-tag">Free Edition</div>
+          <div class="price-num">$0</div>
+          <p class="mock-sub" data-i18n="tierFreeSub">Generous everyday reading—no card or account required.</p>
+          <ul>
+            <li data-i18n="tf1">Up to 12 followed sources &amp; video channels</li>
+            <li data-i18n="tf2">Full magazine layouts, page turns &amp; Clean Reading</li>
+            <li data-i18n="tf3">3 bilingual stories per day &amp; 10 web clips</li>
+            <li data-i18n="tf4">Widgets, quote cards &amp; free OPML import/export</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="card-tag">Stillpress Pro · Annual</div>
+          <div class="price-num">$14.99<span style="font-size:15px;font-weight:500;color:var(--muted)"> / yr</span></div>
+          <p class="mock-sub" data-i18n="tierYearSub">Includes a 14-day free trial via the App Store. Also available monthly ($1.99/mo).</p>
+          <ul>
+            <li data-i18n="tp1">Unlimited feeds, keyword mute &amp; per-feed rules</li>
+            <li data-i18n="tp2">All 8 papers, 12+ typefaces &amp; installed fonts</li>
+            <li data-i18n="tp3">Unlimited bilingual reading &amp; BYOK AI translation</li>
+            <li data-i18n="tp4">Offline full text, Pro read-aloud &amp; private iCloud sync</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="card-tag">Stillpress Pro · Lifetime</div>
+          <div class="price-num">$29.99</div>
+          <p class="mock-sub" data-i18n="tierLifeSub">Pay once, own forever across Mac, iPad, iPhone &amp; Apple TV—never auto-renews.</p>
+          <ul>
+            <li data-i18n="tl1">Every Stillpress Pro feature unlocked permanently</li>
+            <li data-i18n="tl2">One Universal Purchase across all 4 Apple screens</li>
+            <li data-i18n="tl3">Apple Family Sharing included for up to 6 people</li>
+            <li data-i18n="tl4">Zero recurring bills, zero server lock-in</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="block" id="support">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="supKicker">Support &amp; FAQ</div>
+        <h2 data-i18n="supTitle">Built by an independent developer. Direct human support.</h2>
+      </div>
+
+      <div class="contact-bar">
+        <div>
+          <strong data-i18n="supContactTitle">Need help or have feedback?</strong>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14.5px;" data-i18n="supContactBody">Email us directly—we usually reply within two business days. In the app, Settings › About &amp; Support › Contact Support pre-fills your app version and device.</p>
+        </div>
+        <a class="btn-primary" href="mailto:entropysniper@gmail.com?subject=Stillpress%20Support">entropysniper@gmail.com</a>
+      </div>
+
+      <div class="faq-grid">
+        <div class="card">
+          <h3 data-i18n="faq1Q">How do I restore purchases?</h3>
+          <p data-i18n="faq1A">Sign in to the Apple Account you purchased with, then open Settings › Stillpress Pro › Restore Purchases. One purchase unlocks Mac, iPad, iPhone and Apple TV with Family Sharing.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="faq2Q">How do I manage or cancel a subscription?</h3>
+          <p data-i18n="faq2A">Subscriptions and the 14-day free trial are managed by Apple: Settings › your name › Subscriptions on iPhone/iPad, or App Store › Account Settings › Subscriptions on Mac. Cancel at least 24 hours before renewal.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="faq3Q">How does iCloud sync stay private?</h3>
+          <p data-i18n="faq3A">Turn on Sync in Settings while signed into iCloud. Subscriptions, highlights, saved stories, rules and reading positions live exclusively in your private Apple CloudKit database—we have zero access.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="faq4Q">How does bilingual &amp; BYOK translation work?</h3>
+          <p data-i18n="faq4A">By default Stillpress uses Apple's offline on-device Translation framework. Pro readers can also add an API key for DeepSeek, OpenAI, Claude, DeepL or local Ollama; keys stay in your Apple Keychain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Stillpress (页间). Apple, Mac, iPad, iPhone and Apple TV are trademarks of Apple Inc.</div>
+    <div class="footer-links">
+      <a href="press.html">Press Kit</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const PAGES = [
+  {
+    meta: "PAGE 2 OF 14 · PHOTO SPREAD",
+    html: `<div class="spread-body">
+      <div>
+        <div class="mock-photo timber"><span style="font:700 17px/1.2 var(--serif);text-shadow:0 2px 10px rgba(0,0,0,.6)">Timber libraries are becoming the new town square</span></div>
+        <div style="margin-top:10px"><span class="mock-source">ROOM STUDIES · 35m ago</span><p class="mock-sub">Daylight, cedar trusses and unhurried public desks—why civic architecture is turning back to warm timber.</p></div>
+      </div>
+      <div class="mock-stack">
+        <div class="mock-mini"><span class="mock-source">KILN &amp; LINEN · 52m ago</span><h4>The quiet tactility of hand-thrown stoneware</h4><p>A bowl thrown by hand keeps a record of the wheel, the clay, and the morning light.</p></div>
+        <div class="mock-mini"><span class="mock-source">SMALL HOURS · 1h ago</span><h4>Rainy-night bookshops hidden in Tokyo's back alleys</h4><p>Warm desk lamps light stacks of architecture monographs behind sliding timber doors.</p></div>
+      </div>
+    </div>`
+  },
+  {
+    meta: "WATCH EDITION · ZERO RECOMMENDATIONS",
+    html: `<div class="spread-body">
+      <div>
+        <div class="mock-photo glacier"><div class="play-badge">▶</div><span style="font:700 17px/1.2 var(--serif);text-shadow:0 2px 10px rgba(0,0,0,.6)">Glacial rivers from above: Iceland's braided valleys</span></div>
+        <div style="margin-top:10px"><span class="mock-source">YOUTUBE · WILD EARTH FILMS · 18:42</span><p class="mock-sub">Watch only the channels you chose. No sidebar traps, no algorithmic Shorts, no autoplay cliff.</p></div>
+      </div>
+      <div class="mock-stack">
+        <div class="mock-mini"><span class="mock-source">VIMEO STAFF PICKS · 09:14</span><h4>Inside a century-old letterpress shop in Antwerp</h4><p>Lead type, cotton paper and the steady cadence of a cast-iron cylinder press.</p></div>
+        <div class="mock-mini"><span class="mock-source">TED · 14:20</span><h4>Why our attention deserves finite containers</h4><p>A designer's case for edges, chapters, and closing covers in digital tools.</p></div>
+      </div>
+    </div>`
+  },
+  {
+    meta: "CLEAN READING · BILINGUAL ON-DEVICE",
+    html: `<div style="animation:pageTurn .28s ease">
+      <div class="mock-photo bookshop" style="min-height:110px;margin-bottom:14px"><span style="font:700 18px/1.2 var(--serif);text-shadow:0 2px 10px rgba(0,0,0,.65)">Rainy-night bookshops hidden in Tokyo's back alleys</span></div>
+      <p style="font:500 13.5px/1.65 var(--serif);margin:0 0 8px">On an autumn evening slick with rain, step past two quiet timber doors and the street noise falls away.</p>
+      <p style="font:400 12.5px/1.6 var(--sans);color:var(--p-muted);border-left:2px solid var(--p-accent);padding-left:10px;margin:0">雨に濡れた秋の夕方、静かな木の引き戸をくぐると、通りの喧騒がすっと遠のいていく。（On-device Apple Translation / BYOK）</p>
+    </div>`
+  },
+  {
+    meta: "BACK COVER · COLOPHON",
+    html: `<div class="colophon-box" style="animation:pageTurn .28s ease">
+      <div class="seal">EDITION COMPLETE</div>
+      <h3 style="font:700 22px/1.25 var(--serif);margin:0 0 10px">You've reached the last page.</h3>
+      <p style="font-size:13.5px;color:var(--p-muted);max-width:42ch;margin:0 auto 14px">No unread badges. No endless feed waiting behind the curtain. Close today's issue and enjoy an unhurried day.</p>
+      <div style="font-size:11.5px;color:var(--p-muted);letter-spacing:0.06em">STILLPRESS · 24 STORIES · 9 SOURCES · 3 LANGUAGES</div>
+    </div>`
+  }
+];
+
+const I18N = {
+  en: {
+    brand: "Stillpress",
+    navFeatures: "Features", navPricing: "Pricing", navSupport: "Support", navPress: "Press Kit",
+    heroKicker: "Daily Print Edition for the Open Web",
+    heroTitle: "Read the web like a morning magazine.",
+    heroLead: "Stillpress turns the blogs, news sites, newsletters and YouTube channels you love into one calm daily magazine—complete with photo spreads, tactile page turns, and a last page that tells you you're done.",
+    heroPrimary: "Get Stillpress for Apple Devices", heroPress: "Press Kit & Media Assets",
+    plat1: "Mac · iPad · iPhone · Apple TV", plat2: "No account", plat3: "No ads or tracking", plat4: "Free OPML",
+    featKicker: "Designed to Be Finished", featTitle: "Everything great about print. None of the algorithmic noise.",
+    featLead: "Built natively in SwiftUI, Metal and Core Text across Mac, iPad, iPhone and Apple TV.",
+    p1Title: "A magazine with a last page",
+    p1Body: "Today's Edition composes up to 96 stories a day—never more than four from one site—into 14 photo-first layouts with half-page folds and 3D Metal page curls. Reach the closing colophon, close the cover, and go live your day.",
+    p2Title: "Follow YouTube without the algorithm",
+    p2Body: "Watch turns your YouTube, Vimeo, TED, PeerTube and Bilibili channels into a quiet visual issue of their own—with zero recommended sidebars, zero Shorts, and zero autoplay traps.",
+    p3Title: "On-device bilingual & BYOK AI",
+    p3Body: "Read foreign publications side-by-side paragraph by paragraph with Apple's on-device Translation—or bring your own API key for DeepSeek, OpenAI, Claude, DeepL or local Ollama. Keys never leave your Apple Keychain.",
+    p4Title: "Eight papers, twelve typefaces, Mac to Apple TV",
+    p4Body: "Switch between coated magazine, cotton newsprint, salmon broadsheet, Xuan paper, monochrome e-ink, green study, cyanotype and true-black OLED. Browse photo spreads on Apple TV and scan a QR code to continue on iPhone.",
+    s1: "Verified sources across 21 topics & 7 languages", s2: "Accounts, trackers, ads, or unread red badges",
+    s3: "One Universal Purchase for Mac, iPad, iPhone & Apple TV", s4: "RSS, Atom, JSON Feed & free OPML import/export forever",
+    priceKicker: "Simple, Respectful Pricing", priceTitle: "Start free. Subscribe yearly with a 14-day trial, or buy once forever.",
+    priceLead: "Every Pro option is a Universal Purchase covering Mac, iPad, iPhone and Apple TV with Apple Family Sharing included.",
+    supKicker: "Support & FAQ", supTitle: "Built by an independent developer. Direct human support."
+  },
+  ja: {
+    brand: "Stillpress",
+    navFeatures: "特長", navPricing: "料金", navSupport: "サポート", navPress: "プレスキット",
+    heroKicker: "オープンWebのための、毎日のデジタル紙面",
+    heroTitle: "Webを、朝の雑誌のように読む。",
+    heroLead: "Stillpress はお気に入りのブログ、ニュース、YouTube チャンネルを、毎日一冊の静かな雑誌に編集します。写真の見開き、紙のようなページめくり、そして「今日はここまで」と告げる最後のページ。",
+    heroPrimary: "Apple デバイスで始める", heroPress: "プレスキット・素材集",
+    plat1: "Mac · iPad · iPhone · Apple TV", plat2: "アカウント不要", plat3: "広告・追跡なし", plat4: "OPML 無料",
+    featKicker: "読み終える心地よさ", featTitle: "紙の雑誌の美しさだけを残し、アルゴリズムの騒音を消す。",
+    featLead: "SwiftUI・Metal・Core Text による完全 Apple ネイティブ設計。",
+    p1Title: "最後のページがある、毎日の一冊",
+    p1Body: "「今日の号」は1日最大96本（同一媒体は最大4本まで）を14種類の写真中心レイアウトに編集。紙のようなページめくりを経て、奥付ページで気持ちよく閉じられます。",
+    p2Title: "おすすめ欄なしで YouTube を購読",
+    p2Body: "フォローしている YouTube・Vimeo・TED チャンネルだけを静かな動画マガジンに編纂。関連動画もショート動画も並びません。",
+    p3Title: "7言語オンデバイス対訳 ＆ BYOK AI",
+    p3Body: "Apple のオンデバイス翻訳で段落ごとの対訳精読に対応。ご自身の DeepSeek・OpenAI・Claude・DeepL・ローカル Ollama キーも利用でき、キーは端末のキーチェーンから外に出ません。",
+    p4Title: "8種類の紙面、12の書体、全4デバイス",
+    p4Body: "雑誌コート紙・新聞紙・サーモン紙・和紙・電子ペーパー・OLED純黒まで収録。Apple TV の大画面で写真を眺め、QR コードで iPhone に続きを引き継げます。",
+    s1: "21トピック・7言語の厳選ソース", s2: "アカウント登録・広告・追跡・未読バッジ",
+    s3: "一度の購入で Mac・iPad・iPhone・Apple TV 対応", s4: "RSS・Atom・JSON Feed ＆ OPML 入出力永久無料",
+    priceKicker: "明快で誠実な料金", priceTitle: "無料で始めて、14日間無料トライアル付き年額、または買い切りで。",
+    priceLead: "すべての Pro プランは全4端末ユニバーサル対応・ファミリー共有込みです。",
+    supKicker: "サポート ＆ よくある質問", supTitle: "個人開発ならではの丁寧な直接サポート。"
+  },
+  "zh-Hans": {
+    brand: "页间 · Stillpress",
+    navFeatures: "特性", navPricing: "定价", navSupport: "技术支持", navPress: "媒体资料包",
+    heroKicker: "献给开放网络的私人每日纸刊",
+    heroTitle: "像翻晨间杂志一样，读开放网络。",
+    heroLead: "页间（Stillpress）把你喜爱的博客、新闻与 YouTube 频道编成每天一本安静杂志：满版封面、多栏大图画报、拟真物理翻页，以及告诉你「今天读完了」的合卷封底。",
+    heroPrimary: "在 Apple 全平台获取", heroPress: "媒体资料包（Press Kit）",
+    plat1: "Mac · iPad · iPhone · Apple TV", plat2: "无需注册账号", plat3: "零广告零追踪", plat4: "OPML 永久免费",
+    featKicker: "有始有终的阅读", featTitle: "保留印刷杂志的从容，告别信息流的喧嚣。",
+    featLead: "SwiftUI + Metal 着色器 + Core Text 原生打造，覆盖 Mac、iPad、iPhone 与 Apple TV。",
+    p1Title: "有最后一页的每日杂志",
+    p1Body: "今日刊每天最多精选 96 篇（同一来源至多 4 篇），以 14 种自适应大图版式与实时 3D 翻页呈现；翻至合卷封底，安心放下屏幕。",
+    p2Title: "追更 YouTube，不掉进推荐黑洞",
+    p2Body: "「看世界」把你关注的 YouTube、Vimeo、TED、PeerTube 与哔哩哔哩频道编成独立影像刊，旁边没有任何推荐流与短视频干扰。",
+    p3Title: "7 语种端侧双语与 BYOK 精译",
+    p3Body: "默认调用 Apple 端侧离线翻译实现逐段双语对照；Pro 用户可自配 DeepSeek、OpenAI、Claude、DeepL 或本机 Ollama 密钥，密钥仅存系统钥匙串。",
+    p4Title: "8 款纸张、12 款字体、四端通用",
+    p4Body: "铜版杂志、棉浆晨报、财经鲑粉、古籍宣纸、水墨电纸书、绿罩书房、青瓷蓝晒与 OLED 纯黑；在 Apple TV 大屏翻画报，扫码即可在手机续读。",
+    s1: "21 个主题、7 种语言的实网核验来源", s2: "账号绑定、广告弹窗、行为追踪与未读红点",
+    s3: "一次买断覆盖 Mac、iPad、iPhone 与 Apple TV", s4: "RSS、Atom、JSON Feed 与 OPML 自由导入导出",
+    priceKicker: "坦诚克制的定价", priceTitle: "免费即可开启，支持 14 天试用年付或一次永久买断。",
+    priceLead: "所有 Pro 方案均为四端通用购买，并支持 Apple 家人共享。",
+    supKicker: "技术支持与常见问题", supTitle: "独立开发，直接回复。"
+  },
+  "zh-Hant": {
+    brand: "頁間 · Stillpress",
+    navFeatures: "特色", navPricing: "定價", navSupport: "技術支援", navPress: "媒體資料包",
+    heroKicker: "獻給開放網路的私人每日紙刊",
+    heroTitle: "像翻晨間雜誌一樣，讀開放網路。",
+    heroLead: "頁間（Stillpress）把你喜愛的部落格、新聞與 YouTube 頻道編成每天一本安靜雜誌：滿版封面、多欄大圖畫報、擬真物理翻頁，以及告訴你「今天讀完了」的版權封底。",
+    heroPrimary: "在 Apple 全平台取得", heroPress: "媒體資料包（Press Kit）",
+    plat1: "Mac · iPad · iPhone · Apple TV", plat2: "免註冊帳號", plat3: "零廣告零追蹤", plat4: "OPML 永久免費",
+    featKicker: "有始有終的閱讀", featTitle: "保留印刷雜誌的從容，告別動態流的喧囂。",
+    featLead: "SwiftUI + Metal 著色器 + Core Text 原生打造，涵蓋 Mac、iPad、iPhone 與 Apple TV。",
+    p1Title: "有最後一頁的每日雜誌",
+    p1Body: "今日刊每天最多精選 96 篇（同一來源至多 4 篇），以 14 種自適應大圖版式與即時 3D 翻頁呈現；翻至封底，安心放下螢幕。",
+    p2Title: "追蹤 YouTube，不掉進推薦黑洞",
+    p2Body: "「看世界」把你追蹤的 YouTube、Vimeo、TED、PeerTube 與嗶哩嗶哩頻道編成獨立影音刊，旁邊沒有任何推薦欄與短影音干擾。",
+    p3Title: "7 語種裝置端雙語與 BYOK 精譯",
+    p3Body: "預設呼叫 Apple 裝置端離線翻譯實現逐段雙語對照；Pro 用戶可自備 DeepSeek、OpenAI、Claude、DeepL 或本機 Ollama 金鑰，金鑰僅存系統鑰匙圈。",
+    p4Title: "8 款紙張、12 款字體、四端通用",
+    p4Body: "銅版雜誌、棉漿晨報、財經鮭粉、古籍宣紙、水墨電子紙、綠罩書房、青瓷藍曬與 OLED 純黑；在 Apple TV 大螢幕翻畫報，掃碼即可於手機續讀。",
+    s1: "21 個主題、7 種語言的實網核驗來源", s2: "帳號綁定、廣告彈窗、行為追蹤與未讀紅點",
+    s3: "一次買斷涵蓋 Mac、iPad、iPhone 與 Apple TV", s4: "RSS、Atom、JSON Feed 與 OPML 自由匯入匯出",
+    priceKicker: "坦誠克制的定價", priceTitle: "免費即可開始，支援 14 天試用年付或一次永久買斷。",
+    priceLead: "所有 Pro 方案皆為四端通用購買，並支援 Apple 家人共享。",
+    supKicker: "技術支援與常見問題", supTitle: "獨立開發，直接回覆。"
+  }
+};
+
+function renderPage(idx) {
+  const p = PAGES[idx];
+  document.getElementById("spreadPageMeta").textContent = p.meta;
+  document.getElementById("spreadMount").innerHTML = p.html;
+  document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", Number(b.dataset.page) === idx));
+}
+
+function setLang(lang) {
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.lang = lang;
+  document.getElementById("brandLabel").textContent = dict.brand;
+  document.getElementById("spreadMasthead").textContent = dict.brand.split(" · ")[0];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.classList.toggle("active", b.dataset.setLang === lang));
+}
+
+document.querySelectorAll("[data-page]").forEach(btn => {
+  btn.addEventListener("click", () => renderPage(Number(btn.dataset.page)));
+});
+document.querySelectorAll("[data-stock-btn]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("paperCanvas").dataset.stock = btn.dataset.stockBtn;
+    document.querySelectorAll("[data-stock-btn]").forEach(b => b.classList.toggle("active", b === btn));
+  });
+});
+document.querySelectorAll("[data-set-lang]").forEach(btn => {
+  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
+});
+
+renderPage(0);
+const navLang = (navigator.language || "en").toLowerCase();
+if (navLang.startsWith("ja")) setLang("ja");
+else if (navLang.startsWith("zh-hant") || navLang.startsWith("zh-tw") || navLang.startsWith("zh-hk")) setLang("zh-Hant");
+else if (navLang.startsWith("zh")) setLang("zh-Hans");
+</script>
+</body>
+</html>

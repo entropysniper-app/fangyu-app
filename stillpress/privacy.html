@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillpress (页间) — Privacy Policy / 隐私政策</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #faf8f4; --ink: #1d1b18; --muted: #66615a; --accent: #cc2420; --line: #e4ded4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151412; --ink: #edeae4; --muted: #9e978e; --accent: #ef544c; --line: #2b2926; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Helvetica Neue", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  .back { display: inline-block; margin-bottom: 18px; font-size: 14px; text-decoration: none; }
+  h1 { font-family: "Iowan Old Style", "Songti SC", Georgia, serif; font-size: 32px; margin: 0 0 8px; }
+  h2 { font-family: "Iowan Old Style", "Songti SC", Georgia, serif; font-size: 21px; margin: 34px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 44px 0; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Stillpress</a>
+  <h1>Stillpress Privacy Policy</h1>
+  <div class="meta">Effective Date: December 19, 2026 · Contact: <a href="mailto:entropysniper@gmail.com">entropysniper@gmail.com</a></div>
+
+  <p><strong>Stillpress</strong> (localized as <strong>页间 / 頁間</strong> in Chinese) is built as a private, on-device daily digital magazine and RSS reader. We do not operate tracking servers, display ads, sell personal data, or collect analytics about what you read.</p>
+
+  <h2>1. Data We Do Not Collect</h2>
+  <ul>
+    <li>No user accounts or sign-ups are required.</li>
+    <li>No behavioral analytics, advertising identifiers (IDFA), crash-tracking SDKs, or third-party trackers are embedded in the app.</li>
+    <li>Your subscriptions, reading history, saved articles, and highlights are never transmitted to any developer-operated server.</li>
+  </ul>
+
+  <h2>2. Local &amp; iCloud Storage</h2>
+  <ul>
+    <li><strong>On-Device Storage:</strong> Subscriptions, cached articles, offline full-text copies, highlights, and preferences live locally on your Apple devices.</li>
+    <li><strong>Apple iCloud (Optional Pro Sync):</strong> When enabled, your subscriptions, custom categories, saved stories, highlights, feed rules, and reading progress sync directly via your private Apple CloudKit database under Apple's privacy framework. We have zero access to your iCloud data.</li>
+  </ul>
+
+  <h2>3. Direct Network Connections</h2>
+  <ul>
+    <li><strong>Publishers &amp; Feeds:</strong> Stillpress connects directly from your device to the RSS/Atom/JSON Feed URLs and websites you follow or open in Clean Reader / Original Web view.</li>
+    <li><strong>On-Device Translation:</strong> By default, Stillpress uses Apple's on-device <code>Translation</code> framework, which runs entirely offline on your device.</li>
+    <li><strong>Optional BYOK AI Translation (Pro):</strong> If you explicitly configure your own API key (such as DeepSeek, OpenAI, Anthropic, DeepL, or a local Ollama endpoint), your API key is stored solely in your device's Apple Keychain and article text is sent directly from your device to your chosen provider under that provider's terms and privacy policy.</li>
+  </ul>
+
+  <h2>4. Purchases &amp; Subscriptions</h2>
+  <p>All App Store purchases, free trials, and subscriptions are processed solely by Apple via StoreKit 2. We never receive your payment card information or billing address.</p>
+
+  <h2>5. Contact Us</h2>
+  <p>For any privacy questions or data requests, email us at <a href="mailto:entropysniper@gmail.com">entropysniper@gmail.com</a>.</p>
+
+  <hr>
+
+  <h1>页间（Stillpress）隐私政策</h1>
+  <div class="meta">生效日期：2026 年 12 月 19 日 · 联系邮箱：<a href="mailto:entropysniper@gmail.com">entropysniper@gmail.com</a></div>
+  <p>「页间（Stillpress）」是一款纯端侧、零广告、零追踪的私人数字杂志与 RSS 阅读器。开发者不运营任何用户数据收集服务器，亦不会收集、出售或共享您的阅读偏好。</p>
+  <ul>
+    <li><strong>零追踪与零账号：</strong>无需注册登录，不含任何第三方广告、埋点或行为分析 SDK。</li>
+    <li><strong>本地与 Apple iCloud 私有同步：</strong>订阅清单、离线全文、摘录与阅读进度默认仅存于本机；开启 iCloud 同步后，数据仅存于您个人 Apple 账户的 CloudKit 私有库，开发者无法读取。</li>
+    <li><strong>翻译与自配 API Key（BYOK）：</strong>默认优先调用 Apple 系统端侧离线翻译；若您主动配置自有 API Key（如 DeepSeek / OpenAI / Claude / DeepL / Ollama），密钥仅存于本机系统钥匙串（Keychain），翻译请求由您的设备直连所选服务商。</li>
+    <li><strong>订阅与支付：</strong>全部 App Store 购买、免费试用与自动续费均由 Apple StoreKit 2 独立处理。</li>
+  </ul>
+</main>
+</body>
+</html>

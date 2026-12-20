@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillpress — Press Kit</title>
+<meta name="description" content="Official Press Kit for Stillpress: fact sheet, story angles, copy-ready boilerplate, pricing, and brand assets for Mac, iPad, iPhone and Apple TV.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f8f5ef; --surface: #ffffff; --ink: #191817; --muted: #6c665e;
+    --accent: #cc2420; --line: rgba(25,24,23,0.12);
+    --serif: "Iowan Old Style", "New York", "Songti SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121110; --surface: #1b1a18; --ink: #f2eee8; --muted: #989085; --accent: #ef544c; --line: rgba(242,238,232,0.12); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.75 var(--sans); }
+  main { max-width: 860px; margin: 0 auto; padding: 44px 24px 88px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 36px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 20px var(--serif); }
+  .brand img { width: 32px; height: 32px; border-radius: 7px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1 { font: 700 clamp(32px, 4.5vw, 46px)/1.12 var(--serif); margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font: 700 24px/1.25 var(--serif); margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h3 { font: 700 16px/1.35 var(--sans); margin: 22px 0 6px; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 190px; color: var(--muted); font-weight: 600; }
+  .copy-wrap { position: relative; }
+  .copy-btn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: 600 12px/1 var(--sans); padding: 6px 11px; border-radius: 999px;
+    cursor: pointer; float: right; margin: 0 0 8px 12px;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+  .swatch { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); font-size: 13px; }
+  .swatch-color { height: 56px; }
+  .swatch-meta { padding: 10px 12px; }
+  .icon-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .icon-row img { width: 104px; height: 104px; border-radius: 23px; box-shadow: 0 10px 28px rgba(0,0,0,0.16); }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font: 600 13.5px/1 var(--sans); padding: 10px 18px; border-radius: 999px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="brand" href="index.html"><img src="icon.png" alt="Stillpress"> Stillpress</a>
+    <div style="display:flex;gap:16px;font-size:14px;">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:entropysniper@gmail.com?subject=Stillpress%20Press%20Inquiry">Contact Press</a>
+    </div>
+  </div>
+
+  <h1>Stillpress Press Kit</h1>
+  <p class="lead">Everything editors, reviewers, and podcasters need to cover Stillpress—including promo codes for review on Mac, iPad, iPhone, and Apple TV.</p>
+
+  <h2>Fact Sheet</h2>
+  <div class="card" style="padding: 8px 20px;">
+    <table>
+      <tr><th>App Name</th><td><strong>Stillpress</strong> (Localized as <em>页间 / 頁間</em> in Simplified &amp; Traditional Chinese; <em>Stillpress</em> worldwide including English &amp; Japanese)</td></tr>
+      <tr><th>Tagline</th><td>Read the web like a morning magazine.</td></tr>
+      <tr><th>Platforms</th><td>macOS 14+, iOS / iPadOS 18+, tvOS 17+ (Universal Purchase)</td></tr>
+      <tr><th>Technology</th><td>100% Native SwiftUI, custom Metal 3D page-curl shaders, Core Text multi-column layout, Apple on-device Translation, CloudKit private sync, WidgetKit, Share Extension, tvOS Top Shelf</td></tr>
+      <tr><th>Pricing</th><td><strong>Free</strong> (up to 12 feeds, 2 papers, 3 bilingual stories/day, 10 web clips, widgets, quote cards, free OPML).<br><strong>Stillpress Pro</strong>: $1.99/mo · $14.99/yr (with 14-day free trial) · $29.99 one-time Lifetime Universal (covers all 4 platforms + Apple Family Sharing).</td></tr>
+      <tr><th>Privacy</th><td>Data Not Collected. Zero accounts, zero analytics, zero ads, zero developer servers.</td></tr>
+      <tr><th>Press &amp; Promo Codes</th><td><a href="mailto:entropysniper@gmail.com?subject=Stillpress%20Review%20Code%20Request">entropysniper@gmail.com</a> (reply within 24–48h)</td></tr>
+    </table>
+  </div>
+
+  <h2>Copy-Ready Descriptions</h2>
+
+  <div class="card copy-wrap">
+    <button class="copy-btn" data-copy="oneLiner">Copy</button>
+    <h3>One-Sentence Pitch</h3>
+    <p id="oneLiner">Stillpress turns the blogs, news sites, newsletters, and YouTube channels you follow into one calm, finite daily magazine across Mac, iPad, iPhone, and Apple TV—with photo-first layouts, real page turns, and a last page that tells you you're done.</p>
+  </div>
+
+  <div class="card copy-wrap">
+    <button class="copy-btn" data-copy="shortBio">Copy</button>
+    <h3>Short Paragraph (Newsletter / Round-Up)</h3>
+    <p id="shortBio">Stillpress is an independent, Apple-native magazine reader built to end feed fatigue. Instead of an endless unread inbox, it composes up to 96 stories a day from your RSS, Atom, JSON Feed, and YouTube subscriptions into 14 adaptive photo spreads with tactile Metal page turns and a closing colophon. It includes a distraction-free Watch section for video channels (zero recommended sidebars), eight tactile paper stocks from coated print and e-ink to true-black OLED, on-device and BYOK bilingual translation across 7 languages, and one Universal Purchase covering Mac, iPad, iPhone, and Apple TV with Family Sharing.</p>
+  </div>
+
+  <h2>Story Angles for Coverage</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Finite software vs. infinite scroll:</strong> Stillpress caps Today's Edition at 96 stories (max 4 per site), hides all unread red badges, and ends every issue with a printed-style closing colophon ("You've reached the last page").</li>
+      <li><strong>YouTube without the rabbit hole:</strong> Follow YouTube, Vimeo, TED, and PeerTube channels in a dedicated <em>Watch</em> issue—no algorithmic recommendations, no Shorts shelf, no autoplay trap.</li>
+      <li><strong>True Apple-native print craft:</strong> Adaptive 14-layout Core Text composition shaped around each photo's real aspect ratio (no awkward cropping) paired with custom Metal cylinder page-curl shaders and 8 tactile paper stocks.</li>
+      <li><strong>Polyglot reading without cloud lock-in:</strong> 1,300+ curated sources in 7 languages (EN/ZH/JA/KO/FR/ES/AR, including full Arabic RTL), side-by-side paragraph translation using Apple's offline on-device Translation framework or BYOK (DeepSeek, OpenAI, Claude, DeepL, local Ollama).</li>
+      <li><strong>Living room to desk continuity:</strong> Native Apple TV app with Top Shelf integration and instant QR-code handoff to continue longform stories on iPhone or Mac via private iCloud sync.</li>
+    </ul>
+  </div>
+
+  <h2>Brand Assets</h2>
+  <div class="card">
+    <div class="icon-row">
+      <img src="icon.png" alt="Stillpress high-resolution app icon">
+      <div>
+        <h3 style="margin-top:0">App Icon (PNG)</h3>
+        <p style="color:var(--muted);margin:0 0 12px">Vermilion red ground with folded editorial sheet, misty landscape spread, and curled corner. Rendered programmatically for crisp scaling.</p>
+        <a class="btn" href="icon.png" download="Stillpress-Icon.png">Download Icon PNG</a>
+      </div>
+    </div>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-color" style="background:#cc2420"></div><div class="swatch-meta"><strong>Vermilion</strong><br><span style="color:var(--muted)">#CC2420</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#f8f5ef"></div><div class="swatch-meta"><strong>Magazine Paper</strong><br><span style="color:var(--muted)">#F8F5EF</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#191817"></div><div class="swatch-meta"><strong>Editorial Ink</strong><br><span style="color:var(--muted)">#191817</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#f9e6d8"></div><div class="swatch-meta"><strong>Salmon Stock</strong><br><span style="color:var(--muted)">#F9E6D8</span></div></div>
+    </div>
+  </div>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const text = document.getElementById(btn.dataset.copy).textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent; btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = old, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
